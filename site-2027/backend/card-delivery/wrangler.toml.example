@@ -1,0 +1,19 @@
+name = "guide-2027-card-delivery"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[[kv_namespaces]]
+binding = "CARDS"
+# После создания KV namespace вставьте его ID сюда.
+id = "PASTE_KV_NAMESPACE_ID_HERE"
+
+[vars]
+# После публикации замените на точный адрес GitHub Pages.
+ALLOWED_ORIGIN = "https://USERNAME.github.io"
+# После первой публикации Worker замените на его адрес.
+PUBLIC_BASE_URL = "https://guide-2027-card-delivery.USERNAME.workers.dev"
+
+# Секреты добавляются командами wrangler secret put, а не в этот файл:
+# TELEGRAM_BOT_TOKEN
+# MAX_BOT_TOKEN
+# BOTHELP_WEBHOOK_SECRET
