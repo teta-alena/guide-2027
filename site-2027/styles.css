@@ -131,16 +131,40 @@ img { display: block; max-width: 100%; }
 .fir span:nth-child(1) { top: 28px; transform: rotate(17deg); }.fir span:nth-child(2) { top: 78px; transform: rotate(-12deg); }.fir span:nth-child(3) { top: 128px; transform: rotate(19deg); }.fir span:nth-child(4) { top: 178px; transform: rotate(-16deg); }.fir span:nth-child(5) { top: 228px; transform: rotate(14deg); }
 
 /* Прогноз как последовательное чтение */
-.intro { background: var(--ivory); }
+.intro {
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(255,250,241,.93), rgba(255,250,241,.96)),
+    url("assets/decor/hero-new-year-v2.jpg") center / cover no-repeat;
+}
 .intro .reading { margin-inline: auto; }
 .intro p:not(.eyebrow) { font-size: 1.08rem; }
 .chapter-divider { display: flex; align-items: center; justify-content: center; gap: 18px; height: 70px; color: var(--gold); background: var(--ivory); }
 .chapter-divider i { width: min(170px, 20vw); height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
 .forecast-chapter { overflow: hidden; }
-.forecast-chapter--numerology { background: linear-gradient(180deg, #f8f6f1, #edf2ef); }
-.forecast-chapter--tarot { background: linear-gradient(135deg, #f6f0ed, #fffaf4 60%); }
-.forecast-chapter--astrology { background: linear-gradient(135deg, #eaf1ee, #faf7ef 70%); }
-.forecast-chapter--energy { background: linear-gradient(135deg, #fff9f1, #f1e8e7); }
+.forecast-chapter--numerology { background: linear-gradient(180deg, rgba(248,246,241,.94), rgba(237,242,239,.96)), url("assets/decor/hero-new-year-v2.jpg") center / cover no-repeat; }
+.forecast-chapter--tarot { background: linear-gradient(135deg, rgba(246,240,237,.95), rgba(255,250,244,.94) 60%), url("assets/decor/hero-new-year-v2.jpg") center / cover no-repeat; }
+.forecast-chapter--astrology { background: linear-gradient(135deg, rgba(234,241,238,.95), rgba(250,247,239,.94) 70%), url("assets/decor/hero-new-year-v2.jpg") center / cover no-repeat; }
+.forecast-chapter--energy { background: linear-gradient(135deg, rgba(255,249,241,.95), rgba(241,232,231,.95)), url("assets/decor/hero-new-year-v2.jpg") center / cover no-repeat; }
+.intro > .shell, .forecast-chapter > .shell, .about > .shell, .builder > .shell { position: relative; z-index: 1; }
+.intro::after, .forecast-chapter::after, .about::after, .builder::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 44px;
+  right: clamp(18px, 4vw, 72px);
+  width: 92px;
+  height: 190px;
+  pointer-events: none;
+  opacity: .58;
+  background:
+    linear-gradient(var(--gold), var(--gold)) 50% 0 / 1px 105px no-repeat,
+    radial-gradient(circle at 38% 30%, rgba(255,255,255,.82) 0 7%, transparent 8%),
+    radial-gradient(circle, rgba(121,31,58,.92) 0 37px, transparent 38px) 50% 104px / 92px 84px no-repeat;
+  filter: drop-shadow(0 10px 12px rgba(72,35,38,.16));
+}
+.forecast-chapter--tarot::after, .forecast-chapter--energy::after, .about::after { left: clamp(14px, 3vw, 55px); right: auto; }
+.forecast-chapter--astrology::after, .builder::after { top: auto; bottom: 42px; transform: rotate(180deg); opacity: .38; }
 .chapter-layout { display: grid; grid-template-columns: minmax(280px, .7fr) minmax(0, 1.25fr); gap: clamp(55px, 9vw, 130px); align-items: start; }
 .chapter-layout--reverse { grid-template-columns: minmax(0, 1.25fr) minmax(280px, .7fr); }
 .chapter-layout--reverse .chapter-art { grid-column: 2; }.chapter-layout--reverse .reading { grid-column: 1; grid-row: 1; }
@@ -195,9 +219,34 @@ blockquote { position: relative; margin: 34px 0; padding: 6px 0 6px 30px; color:
 .about__arch img { width: 100%; height: 100%; object-fit: cover; object-position: 54% center; }
 .about__orbit { position: absolute; width: 440px; height: 440px; border: 1px solid rgba(185,139,66,.58); border-radius: 50%; transform: rotate(-20deg); }.about__orbit::before, .about__orbit::after { content: "✦"; position: absolute; color: var(--gold); background: #f6f6f1; padding: 3px; }.about__orbit::before { top: 48px; right: 35px; }.about__orbit::after { bottom: 42px; left: 40px; }
 .about__sprig { position: absolute; z-index: 3; left: -28px; bottom: 64px; width: 260px; height: 28px; border-radius: 100% 0; background: linear-gradient(90deg,#173f34,#6c8774,transparent); transform: rotate(-27deg); }
+.map-invitation {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 110px minmax(0,1fr) auto;
+  gap: clamp(24px,4vw,48px);
+  align-items: center;
+  margin-top: 70px;
+  padding: clamp(28px,4vw,48px);
+  overflow: hidden;
+  border: 1px solid rgba(185,139,66,.5);
+  border-radius: 34px;
+  color: #fffaf1;
+  background: radial-gradient(circle at 82% 12%,rgba(255,217,150,.17),transparent 25%),linear-gradient(145deg,#082f33,#125252);
+  box-shadow: 0 28px 70px rgba(20,54,51,.18);
+}
+.map-invitation::after { content:"✦"; position:absolute; right:22px; top:12px; color:rgba(234,212,166,.55); font-size:2rem; }
+.map-invitation .eyebrow { color:var(--gold-light); }
+.map-invitation h2 { margin-bottom:.3em; font-size:clamp(2rem,4vw,3.55rem); }
+.map-invitation p:last-child { margin-bottom:0; color:rgba(255,250,241,.82); }
+.map-invitation .button { white-space:nowrap; background:linear-gradient(135deg,#a43256,#791f3a); }
+.map-invitation__ornament { position:relative; width:96px; height:112px; }
+.map-invitation__ornament::before { content:""; position:absolute; left:46px; top:-48px; width:1px; height:58px; background:var(--gold-light); }
+.map-invitation__ornament span { position:absolute; inset:10px 5px 5px; border:1px solid var(--gold-light); border-radius:50%; background:radial-gradient(circle at 36% 30%,rgba(255,255,255,.78),transparent 10%),linear-gradient(145deg,#9c2c50,#5d1631); box-shadow:inset 0 0 0 8px rgba(255,255,255,.05),0 16px 30px rgba(0,0,0,.2); }
+.map-invitation__ornament span::before,.map-invitation__ornament span::after { content:"✦"; position:absolute; color:#f3d9a8; font-size:1.2rem; }.map-invitation__ornament span::before { left:22px; top:22px; }.map-invitation__ornament span::after { right:19px; bottom:20px; font-size:.75rem; }
 
 /* Конструктор */
-.builder { background: linear-gradient(180deg, #e9f0ed, #f9f5ed); }
+.builder { overflow:hidden; background: linear-gradient(180deg, rgba(233,240,237,.94), rgba(249,245,237,.95)), url("assets/decor/hero-new-year-v2.jpg") center / cover no-repeat; }
 .builder::before { content: "✦"; position: absolute; right: 6vw; top: 55px; color: rgba(185,139,66,.35); font-size: 5rem; }
 .builder__frame { padding: clamp(28px,5vw,62px); border: 1px solid rgba(185,139,66,.36); border-radius: 38px; background: rgba(255,253,248,.88); box-shadow: var(--shadow); backdrop-filter: blur(10px); }
 .builder__topline, .builder__footer, .result-heading { display: flex; align-items: center; justify-content: space-between; gap: 22px; }.builder__topline { margin-bottom: 36px; padding-bottom: 18px; border-bottom: 1px solid rgba(185,139,66,.35); }.builder__topline .eyebrow { margin: 0; }.builder__topline span { color: var(--muted); font-weight: 720; }
@@ -209,12 +258,17 @@ blockquote { position: relative; margin: 34px 0; padding: 6px 0 6px 30px; color:
 .mood-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; margin:34px 0; }.mood-option { position:relative; min-height:170px; padding:30px; overflow:hidden; border:2px solid transparent; border-radius:24px; color:var(--ink); background:var(--mood-bg); text-align:left; }.mood-option::after { content:""; position:absolute; width:150px; height:150px; right:-38px; bottom:-45px; border-radius:50%; background:var(--mood-accent); opacity:.65; }.mood-option strong,.mood-option span { position:relative; z-index:1; display:block; }.mood-option strong { margin-bottom:8px; font:500 1.45rem/1.15 Georgia,serif; }.mood-option span { max-width:80%; color:rgba(38,51,49,.73); }.mood-option.is-selected { border-color:var(--wine); box-shadow:inset 0 0 0 4px rgba(255,255,255,.5); }
 .name-field { display:block; max-width:620px; margin:45px 0; }.name-field span { display:block; margin-bottom:10px; font-weight:750; }.name-field input { width:100%; padding:17px 4px; border:0; border-bottom:2px solid var(--gold); outline:none; color:var(--wine-dark); background:transparent; font:500 clamp(2rem,5vw,3.8rem)/1.2 Georgia,serif; }
 .result-heading { align-items:flex-start; }.canvas-wrap { max-width:690px; margin:28px auto; padding:12px; border-radius:28px; background:white; box-shadow:var(--shadow); }#wishCanvas { display:block; width:100%; height:auto; border-radius:20px; background:var(--ivory); }.result-copy { max-width:720px; margin:30px auto; text-align:center; }.messenger-buttons { display:grid; grid-template-columns:repeat(2,1fr); gap:14px; max-width:720px; margin:25px auto; }.messenger-button { min-height:60px; padding:14px 22px; border:0; border-radius:999px; color:white; font-weight:800; }.messenger-button--telegram { background:#229ed9; }.messenger-button--max { background:#7356f1; }.integration-note { max-width:720px; margin:0 auto; color:var(--muted); font-size:.9rem; text-align:center; }
-.bot-gift { position:relative; max-width:780px; margin:42px auto 28px; padding:38px clamp(22px,5vw,52px); overflow:hidden; border:1px solid rgba(185,139,66,.42); border-radius:30px; text-align:center; background:radial-gradient(circle at 88% 12%,rgba(255,215,140,.34),transparent 25%),linear-gradient(145deg,#fff8e9,#eef4f0); box-shadow:0 24px 60px rgba(20,54,51,.1); }
+.bot-gift { position:relative; max-width:840px; margin:42px auto 28px; padding:38px clamp(22px,5vw,52px); display:grid; grid-template-columns:190px minmax(0,1fr); gap:34px; align-items:center; overflow:hidden; border:1px solid rgba(185,139,66,.42); border-radius:30px; text-align:left; background:radial-gradient(circle at 88% 12%,rgba(255,215,140,.34),transparent 25%),linear-gradient(145deg,#fff8e9,#eef4f0); box-shadow:0 24px 60px rgba(20,54,51,.1); }
 .bot-gift::before { content:""; position:absolute; inset:10px; pointer-events:none; border:1px solid rgba(185,139,66,.22); border-radius:22px; }
-.bot-gift__mark { position:relative; display:block; margin-bottom:8px; color:var(--gold); font-size:2rem; }
-.bot-gift h3,.bot-gift p { position:relative; }
+.bot-gift__content,.bot-gift h3,.bot-gift p { position:relative; }
 .bot-gift .eyebrow { margin-bottom:10px; }
 .bot-gift h3 { color:var(--petrol-dark); }
+.bot-gift__visual { position:relative; z-index:2; width:170px; height:170px; margin:auto; filter:drop-shadow(0 18px 22px rgba(76,31,43,.2)); }
+.bot-gift__box { position:absolute; left:19px; right:19px; bottom:12px; height:102px; border-radius:9px 9px 18px 18px; background:linear-gradient(145deg,#8f2446,#68152f); box-shadow:inset 0 0 0 2px rgba(255,255,255,.12); }
+.bot-gift__lid { position:absolute; z-index:2; left:8px; right:8px; top:47px; height:34px; border-radius:9px; background:linear-gradient(145deg,#a93358,#791f3a); box-shadow:0 7px 12px rgba(55,20,30,.18); }
+.bot-gift__ribbon { position:absolute; z-index:3; left:75px; top:47px; bottom:12px; width:21px; background:linear-gradient(90deg,#c59a50,#f1d59f,#b98b42); }
+.bot-gift__ribbon::before,.bot-gift__ribbon::after { content:""; position:absolute; top:-35px; width:52px; height:39px; border:12px solid #d5ad64; }.bot-gift__ribbon::before { right:8px; border-radius:55% 40% 55% 25%; transform:rotate(12deg); }.bot-gift__ribbon::after { left:8px; border-radius:40% 55% 25% 55%; transform:rotate(-12deg); }
+.bot-gift__visual i { position:absolute; z-index:4; right:2px; top:15px; color:var(--gold); font-style:normal; font-size:1.8rem; text-shadow:0 0 14px #ffe0a2; }
 
 /* Практика и интенсив */
 .practice { background: var(--ivory); }.practice__grid { display:grid; grid-template-columns:1fr .9fr; gap:70px; align-items:center; }.practice__skip { display:inline-block; margin-left:18px; color:var(--muted); text-underline-offset:4px; }.video-placeholder { position:relative; display:grid; place-items:center; min-height:430px; overflow:hidden; border:1px solid rgba(185,139,66,.45); border-radius:220px 220px 28px 28px; color:var(--muted); background:radial-gradient(circle at 45% 38%,rgba(255,211,137,.55),transparent 13%),linear-gradient(145deg,#e4eeea,#f3e5e3); box-shadow:var(--shadow); }.video-placeholder::before { content:"▶"; display:grid; place-items:center; width:80px; height:80px; margin-bottom:-90px; color:white; border-radius:50%; background:var(--wine); box-shadow:0 0 0 14px rgba(255,255,255,.55); }.video-placeholder span { margin-top:95px; }
@@ -227,10 +281,10 @@ footer { padding:32px 0; color:#ded9cc; background:#061f22; }footer .shell { dis
 .reveal { opacity:0; transform:translateY(20px); transition:opacity .65s ease,transform .65s ease; }.reveal.is-visible { opacity:1; transform:none; }
 
 @media (max-width: 980px) {
-  .section { padding:90px 0; }.hero__constellation,.celestial-seal { opacity:.28; }.fir--left { left:-175px; }.fir--right { right:-175px; }.chapter-layout,.chapter-layout--reverse,.about__grid,.practice__grid { grid-template-columns:1fr; }.chapter-layout--reverse .chapter-art,.chapter-layout--reverse .reading { grid-column:auto; grid-row:auto; }.chapter-art { position:relative; top:auto; min-height:390px; margin-bottom:20px; }.tarot-art { min-height:520px; max-width:520px; width:100%; margin-inline:auto; }.planet-art,.phoenix-art { min-height:400px; }.forecast-chapter .reading { margin-inline:auto; }.about__portrait { min-height:610px; }.about__grid .reading { margin-inline:auto; }.practice__grid .reading { margin-inline:auto; }.video-placeholder { max-width:650px; width:100%; margin-inline:auto; }.wish-grid { grid-template-columns:repeat(2,1fr); }.program-grid { grid-template-columns:1fr 1fr; }
+  .section { padding:90px 0; }.hero__constellation,.celestial-seal { opacity:.28; }.fir--left { left:-175px; }.fir--right { right:-175px; }.chapter-layout,.chapter-layout--reverse,.about__grid,.practice__grid { grid-template-columns:1fr; }.chapter-layout--reverse .chapter-art,.chapter-layout--reverse .reading { grid-column:auto; grid-row:auto; }.chapter-art { position:relative; top:auto; min-height:390px; margin-bottom:20px; }.tarot-art { min-height:520px; max-width:520px; width:100%; margin-inline:auto; }.planet-art,.phoenix-art { min-height:400px; }.forecast-chapter .reading { margin-inline:auto; }.about__portrait { min-height:610px; }.about__grid .reading { margin-inline:auto; }.practice__grid .reading { margin-inline:auto; }.video-placeholder { max-width:650px; width:100%; margin-inline:auto; }.wish-grid { grid-template-columns:repeat(2,1fr); }.program-grid { grid-template-columns:1fr 1fr; }.map-invitation { grid-template-columns:90px minmax(0,1fr); }.map-invitation .button { grid-column:1 / -1; width:fit-content; margin-inline:auto; }.bot-gift { grid-template-columns:150px minmax(0,1fr); }.bot-gift__visual { width:145px; height:155px; transform:scale(.88); }
 }
 @media (max-width: 650px) {
-  body { font-size:16px; }.shell { width:min(100% - 24px,1180px); }.section { padding:70px 0; }.hero { min-height:auto; padding:118px 0 75px; }.hero__year { margin-bottom:-12px; }.fir { opacity:.28; transform:scale(.72) rotate(12deg); transform-origin:top left; }.fir--left { left:-165px; top:-42px; }.fir--right { display:none; }.hero__constellation { width:240px; right:-110px; }.celestial-seal { display:none; }.chapter-art { min-height:320px; transform:scale(.8); margin:-20px 0; }.tarot-art { min-height:440px; transform:scale(.72); transform-origin:center top; margin-bottom:-70px; }.chapter-tip { padding:24px 20px; }.about__portrait { min-height:510px; }.about__arch { width:315px; height:455px; }.about__orbit { width:390px; height:390px; }.about__sprig { display:none; }.builder__frame { padding:26px 14px; border-radius:26px; }.builder__topline { margin-bottom:25px; }.wish-grid { gap:10px; }.wish-option { min-height:175px; }.wish-option span { left:12px; right:12px; bottom:12px; font-size:.88rem; }.builder__footer,.result-heading { align-items:stretch; flex-direction:column; }.builder__footer .button { width:100%; }.builder__footer--right { align-items:flex-end; }.mood-grid,.compare,.pricing,.messenger-buttons,.program-grid { grid-template-columns:1fr; }.mood-option { min-height:145px; padding:24px; }.result-heading .back-button { align-self:flex-start; }.practice__skip { display:block; margin:18px 0 0; }.video-placeholder { min-height:330px; }.intensive-block,.pricing article { padding:28px 22px; }.intensive-block { border-radius:0 24px 24px 24px; }.pricing ul { min-height:auto; }.program-card { padding:28px 22px; }footer .shell { align-items:flex-start; flex-direction:column; }
+  body { font-size:16px; }.shell { width:min(100% - 24px,1180px); }.section { padding:70px 0; }.hero { min-height:auto; padding:118px 0 75px; }.hero__year { margin-bottom:-12px; }.fir { opacity:.28; transform:scale(.72) rotate(12deg); transform-origin:top left; }.fir--left { left:-165px; top:-42px; }.fir--right { display:none; }.hero__constellation { width:240px; right:-110px; }.celestial-seal { display:none; }.chapter-art { min-height:320px; transform:scale(.8); margin:-20px 0; }.tarot-art { min-height:440px; transform:scale(.72); transform-origin:center top; margin-bottom:-70px; }.chapter-tip { padding:24px 20px; }.about__portrait { min-height:510px; }.about__arch { width:315px; height:455px; }.about__orbit { width:390px; height:390px; }.about__sprig { display:none; }.builder__frame { padding:26px 14px; border-radius:26px; }.builder__topline { margin-bottom:25px; }.wish-grid { gap:10px; }.wish-option { min-height:175px; }.wish-option span { left:12px; right:12px; bottom:12px; font-size:.88rem; }.builder__footer,.result-heading { align-items:stretch; flex-direction:column; }.builder__footer .button { width:100%; }.builder__footer--right { align-items:flex-end; }.mood-grid,.compare,.pricing,.messenger-buttons,.program-grid { grid-template-columns:1fr; }.mood-option { min-height:145px; padding:24px; }.result-heading .back-button { align-self:flex-start; }.practice__skip { display:block; margin:18px 0 0; }.video-placeholder { min-height:330px; }.intensive-block,.pricing article { padding:28px 22px; }.intensive-block { border-radius:0 24px 24px 24px; }.pricing ul { min-height:auto; }.program-card { padding:28px 22px; }footer .shell { align-items:flex-start; flex-direction:column; }.map-invitation { grid-template-columns:1fr; text-align:center; margin-top:42px; padding:30px 20px; }.map-invitation__ornament { margin:0 auto -8px; }.map-invitation .button { width:100%; }.bot-gift { grid-template-columns:1fr; gap:8px; padding:30px 20px; text-align:center; }.bot-gift__visual { margin-bottom:-4px; }.intro::after,.forecast-chapter::after,.about::after,.builder::after { width:62px; height:142px; opacity:.28; background:linear-gradient(var(--gold),var(--gold)) 50% 0/1px 78px no-repeat,radial-gradient(circle at 38% 30%,rgba(255,255,255,.82) 0 7%,transparent 8%),radial-gradient(circle,rgba(121,31,58,.92) 0 25px,transparent 26px) 50% 77px/62px 58px no-repeat; }
 }
 @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition-duration:.01ms!important; animation-duration:.01ms!important; }.reveal { opacity:1; transform:none; } }
 
